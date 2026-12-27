@@ -126,6 +126,12 @@
 </a>
 
 </p>
+---
+
+<h2 align="center">♟️ Kunlik avtomatik shaxmat partiyasi</h2>
+<p align="center">
+  <img src="chess.gif" alt="Kunlik Shaxmat GIF" width="850"/>
+</p>
 
 > [!TIP]
 > **Bio:** Building the next generation of AI-integrated backend systems. Focused on clean code and scalability.
