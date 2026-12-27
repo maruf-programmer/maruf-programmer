@@ -2,11 +2,11 @@ import random
 import chess
 from PIL import Image, ImageDraw, ImageFont
 
-# Umumiy o'lchamlar
+# Overall dimensions
 WIDTH = 980
 HEIGHT = 560
 
-# Ranglar
+# Colors
 BG_COLOR = (24, 22, 20)
 PANEL_BG = (38, 34, 30)
 PANEL_BORDER = (90, 74, 58)
@@ -21,19 +21,19 @@ GOLD_LIGHT = (255, 232, 140)
 WIN_GREEN = (90, 205, 120)
 LOSE_RED = (230, 95, 85)
 
-# Taxta ranglari
+# Board colors
 LIGHT_SQ = (240, 217, 181)
 DARK_SQ = (181, 136, 99)
 HIGHLIGHT_LIGHT = (247, 236, 116)
 HIGHLIGHT_DARK = (218, 195, 74)
 
-# Taxta joylashuvi
+# Board layout
 SQ_SIZE = 60
 BOARD_PX = SQ_SIZE * 8  # 480x480
 BOARD_X = WIDTH - BOARD_PX - 26
 BOARD_Y = 30
 
-# Chapdagi 2 ta ustun joylashuvi
+# Left 2 columns layout
 COL_GAP = 16
 COL_W = 198
 COL1_X = 24
@@ -44,13 +44,13 @@ UNICODE_PIECES = {
     'p': '♟', 'n': '♞', 'b': '♝', 'r': '♜', 'q': '♛', 'k': '♚'
 }
 
-PIECE_NAMES_UZ = {
-    chess.PAWN: "Piyoda",
-    chess.KNIGHT: "Ot",
-    chess.BISHOP: "Fil",
-    chess.ROOK: "Ruh",
-    chess.QUEEN: "Farzin",
-    chess.KING: "Shoh",
+PIECE_NAMES_EN = {
+    chess.PAWN: "Pawn",
+    chess.KNIGHT: "Knight",
+    chess.BISHOP: "Bishop",
+    chess.ROOK: "Rook",
+    chess.QUEEN: "Queen",
+    chess.KING: "King",
 }
 
 PIECE_VALUES = {
@@ -63,19 +63,20 @@ PIECE_VALUES = {
 }
 
 COUNTRIES = [
-    ("O'zbekiston", "UZ"),
-    ("Germaniya", "DE"),
-    ("Turkiya", "TR"),
-    ("AQSH", "US"),
-    ("Yaponiya", "JP"),
-    ("Fransiya", "FR"),
-    ("Italiya", "IT"),
-    ("Ispaniya", "ES"),
-    ("Qozog'iston", "KZ"),
-    ("Rossiya", "RU"),
-    ("Braziliya", "BR"),
-    ("Korea", "KR"),
+    ("Uzbekistan", "UZ"),
+    ("Germany", "DE"),
+    ("Turkey", "TR"),
+    ("USA", "US"),
+    ("Japan", "JP"),
+    ("France", "FR"),
+    ("Italy", "IT"),
+    ("Spain", "ES"),
+    ("Kazakhstan", "KZ"),
+    ("Russia", "RU"),
+    ("Brazil", "BR"),
+    ("South Korea", "KR"),
 ]
+
 
 def load_font(size, bold=False):
     paths = [
@@ -90,6 +91,7 @@ def load_font(size, bold=False):
             pass
     return ImageFont.load_default()
 
+
 FONT_PIECE = load_font(44)
 FONT_COORD = load_font(14, bold=True)
 FONT_TITLE = load_font(16, bold=True)
@@ -99,6 +101,7 @@ FONT_SMALL = load_font(12, bold=True)
 FONT_WIN_BIG = load_font(34, bold=True)
 FONT_WIN_SUB = load_font(22, bold=True)
 FONT_WIN_RES = load_font(18, bold=True)
+
 
 def draw_flag(draw, x, y, w, h, code):
     draw.rectangle([x, y, x + w, y + h], fill=(200, 200, 200), outline=(120, 120, 120), width=1)
@@ -169,12 +172,11 @@ def draw_flag(draw, x, y, w, h, code):
             draw.rectangle([x, sy, x + w, sy + h // 7 + 1], fill=(178, 34, 52))
         draw.rectangle([x, y, x + w // 2, y + h // 2], fill=(60, 59, 110))
 
+
 def draw_big_trophy(draw, cx, top_y):
-    """Markazda katta oltin kubokni chizish."""
-    # Tutqichlar
+    """Draw a large golden trophy in the center."""
     draw.arc([cx - 125, top_y + 25, cx - 55, top_y + 115], 90, 270, fill=GOLD, width=10)
     draw.arc([cx + 55, top_y + 25, cx + 125, top_y + 115], 270, 90, fill=GOLD, width=10)
-    # Kosa qismi
     cup_pts = [
         (cx - 88, top_y + 10),
         (cx + 88, top_y + 10),
@@ -184,15 +186,13 @@ def draw_big_trophy(draw, cx, top_y):
         (cx - 68, top_y + 135),
     ]
     draw.polygon(cup_pts, fill=GOLD, outline=GOLD_DARK)
-    # Kosa ustidagi chiziq
     draw.rounded_rectangle([cx - 96, top_y, cx + 96, top_y + 22], radius=8, fill=GOLD_LIGHT, outline=GOLD_DARK, width=2)
-    # Oyoq qismi
     draw.rectangle([cx - 18, top_y + 170, cx + 18, top_y + 218], fill=GOLD_DARK)
     draw.rounded_rectangle([cx - 58, top_y + 212, cx + 58, top_y + 234], radius=6, fill=GOLD, outline=GOLD_DARK, width=2)
     draw.rounded_rectangle([cx - 78, top_y + 232, cx + 78, top_y + 260], radius=6, fill=(75, 55, 35), outline=GOLD, width=3)
 
+
 def draw_confetti(draw):
-    """Kubok atrofida sovrin uchqunlarini/konfettini chizish."""
     colors = [GOLD_LIGHT, (255, 110, 95), (95, 210, 140), (105, 185, 255), (255, 255, 255)]
     for _ in range(45):
         px = random.randint(40, WIDTH - 40)
@@ -204,6 +204,7 @@ def draw_confetti(draw):
         else:
             draw.rectangle([px - r, py - r, px + r, py + r], fill=c)
 
+
 def calculate_material(board):
     w_score, b_score = 0, 0
     for sq, piece in board.piece_map().items():
@@ -214,14 +215,15 @@ def calculate_material(board):
             b_score += val
     return w_score, b_score
 
+
 def format_move_short(board_before, move):
     piece = board_before.piece_at(move.from_square)
-    name = PIECE_NAMES_UZ.get(piece.piece_type, "Dona") if piece else "Dona"
+    name = PIECE_NAMES_EN.get(piece.piece_type, "Piece") if piece else "Piece"
     f_sq = chess.square_name(move.from_square)
     t_sq = chess.square_name(move.to_square)
 
     if board_before.is_castling(move):
-        action = "Rokirovka"
+        action = "Castling"
     elif board_before.is_capture(move):
         action = f"{name} {f_sq}×{t_sq}"
     else:
@@ -230,11 +232,12 @@ def format_move_short(board_before, move):
     temp = board_before.copy()
     temp.push(move)
     if temp.is_checkmate():
-        action += " MOT!"
+        action += " MATE!"
     elif temp.is_check():
         action += " +"
 
     return f"{board_before.fullmove_number}. {action}"
+
 
 def draw_country_column(draw, x, country, side_label, accent, moves, is_last_turn):
     name, code = country
@@ -246,16 +249,16 @@ def draw_country_column(draw, x, country, side_label, accent, moves, is_last_tur
     draw_flag(draw, x + 12, card_top + 34, 34, 22, code)
     draw.text((x + 54, card_top + 35), name, font=FONT_COUNTRY, fill=TEXT_COLOR)
     if is_last_turn:
-        draw.text((x + 12, card_top + 66), "● Hozirgi yurish", font=FONT_SMALL, fill=LAST_MOVE_COLOR)
+        draw.text((x + 12, card_top + 66), "● Current move", font=FONT_SMALL, fill=LAST_MOVE_COLOR)
 
     box_top = card_top + card_h + 18
     box_bottom = BOARD_Y + BOARD_PX
     draw.rounded_rectangle([x, box_top, x + COL_W, box_bottom], radius=10, fill=PANEL_BG, outline=PANEL_BORDER, width=2)
-    draw.text((x + 12, box_top + 12), "Yurishlari", font=FONT_TITLE, fill=accent)
+    draw.text((x + 12, box_top + 12), "Move History", font=FONT_TITLE, fill=accent)
     draw.line([x + 12, box_top + 38, x + COL_W - 12, box_top + 38], fill=PANEL_BORDER, width=1)
 
     if not moves:
-        draw.text((x + 12, box_top + 52), "Hali yurilmadi...", font=FONT_TEXT, fill=MUTED_TEXT)
+        draw.text((x + 12, box_top + 52), "No moves yet...", font=FONT_TEXT, fill=MUTED_TEXT)
     else:
         recent = moves[-12:]
         y_pos = box_top + 50
@@ -266,12 +269,13 @@ def draw_country_column(draw, x, country, side_label, accent, moves, is_last_tur
             draw.text((x + 10, y_pos), prefix + m_text, font=FONT_TEXT, fill=color)
             y_pos += 25
 
-def draw_frame(board, white_country, black_country, white_moves, black_moves, last_move=None, last_side=None):
+
+def draw_frame(board, white_country, black_country, white_moves, black_moves, match_no=1, last_move=None, last_side=None):
     img = Image.new("RGB", (WIDTH, HEIGHT), BG_COLOR)
     draw = ImageDraw.Draw(img)
 
-    draw_country_column(draw, COL1_X, white_country, "1-DAVLAT (OQ)", WHITE_ACCENT, white_moves, last_side == chess.WHITE)
-    draw_country_column(draw, COL2_X, black_country, "2-DAVLAT (QORA)", BLACK_ACCENT, black_moves, last_side == chess.BLACK)
+    draw_country_column(draw, COL1_X, white_country, f"WHITE • MATCH {match_no}", WHITE_ACCENT, white_moves, last_side == chess.WHITE)
+    draw_country_column(draw, COL2_X, black_country, f"BLACK • MATCH {match_no}", BLACK_ACCENT, black_moves, last_side == chess.BLACK)
 
     draw.rectangle([BOARD_X - 4, BOARD_Y - 4, BOARD_X + BOARD_PX + 4, BOARD_Y + BOARD_PX + 4], outline=PANEL_BORDER, width=3)
 
@@ -308,23 +312,20 @@ def draw_frame(board, white_country, black_country, white_moves, black_moves, la
 
     return img
 
-def draw_winner_screen(white_country, black_country, winner_side, reason, w_score, b_score):
-    """Oxirida katta kubok, g'olib bayrog'i va pastda yakuniy natija ekrani."""
+
+def draw_winner_screen(white_country, black_country, winner_side, reason, w_score, b_score, next_opponent=None):
+    """End screen with golden trophy, winner flag, and match result."""
     img = Image.new("RGB", (WIDTH, HEIGHT), (20, 17, 15))
     draw = ImageDraw.Draw(img)
 
-    # Konfetti/sovrin yog'dusi
     draw_confetti(draw)
 
-    # Orqa fondagi katta kubok
     cx = WIDTH // 2
     draw_big_trophy(draw, cx, 78)
 
-    # Tepada sarlavha
-    title = "O'YIN YAKUNLANDI — G'OLIB!" if winner_side is not None else "O'YIN YAKUNLANDI — DURANG!"
+    title = "GAME OVER — WINNER!" if winner_side is not None else "GAME OVER — DRAW!"
     draw.text((cx, 44), title, font=FONT_WIN_BIG, fill=GOLD_LIGHT, anchor="mm")
 
-    # Kubok oldida/markazida g'olib bayrog'i va nomi
     if winner_side == chess.WHITE:
         win_c, lose_c = white_country, black_country
         win_s, lose_s = w_score, b_score
@@ -339,82 +340,113 @@ def draw_winner_screen(white_country, black_country, winner_side, reason, w_scor
     draw.rounded_rectangle([cx - flag_w // 2 - 8, 128 - 8, cx + flag_w // 2 + 8, 128 + flag_h + 8], radius=12, fill=(32, 26, 20), outline=GOLD, width=4)
     draw_flag(draw, cx - flag_w // 2, 128, flag_w, flag_h, win_c[1])
 
-    # G'olib davlat nomi
-    center_name = f"★ {win_c[0].upper()} ★" if winner_side is not None else "DURANG"
+    center_name = f"★ {win_c[0].upper()} ★" if winner_side is not None else "DRAW"
     draw.text((cx, 378), center_name, font=FONT_WIN_BIG, fill=TEXT_COLOR, anchor="mm")
-    draw.text((cx, 412), reason, font=FONT_WIN_SUB, fill=GOLD, anchor="mm")
+    sub_text = reason if not next_opponent else f"{reason}  |  Next: {win_c[0]} vs {next_opponent[0]}"
+    draw.text((cx, 412), sub_text, font=FONT_WIN_SUB, fill=GOLD, anchor="mm")
 
-    # Pastda yutgan va yutqazgan davlatlar natijasi
     bar_y = 448
     bar_h = 78
     draw.rounded_rectangle([60, bar_y, WIDTH - 60, bar_y + bar_h], radius=12, fill=PANEL_BG, outline=GOLD_DARK, width=2)
 
-    # Chap (G'olib)
     draw_flag(draw, 86, bar_y + 23, 46, 32, win_c[1])
-    w_label = "G'OLIB" if winner_side is not None else "DURANG"
+    w_label = "WINNER" if winner_side is not None else "DRAW"
     draw.text((146, bar_y + 22), f"{win_c[0]} — {w_label}", font=FONT_WIN_RES, fill=WIN_GREEN)
-    draw.text((146, bar_y + 48), f"Ochko: {win_s}", font=FONT_TEXT, fill=MUTED_TEXT)
+    draw.text((146, bar_y + 48), f"Material: {win_s}", font=FONT_TEXT, fill=MUTED_TEXT)
 
-    # O'rtada chiziq
     draw.line([cx, bar_y + 14, cx, bar_y + bar_h - 14], fill=PANEL_BORDER, width=2)
 
-    # O'ng (Mag'lub)
     draw_flag(draw, cx + 26, bar_y + 23, 46, 32, lose_c[1])
-    l_label = "MAG'LUB" if winner_side is not None else "DURANG"
+    l_label = "LOSER" if winner_side is not None else "DRAW"
     l_color = LOSE_RED if winner_side is not None else MUTED_TEXT
     draw.text((cx + 86, bar_y + 22), f"{lose_c[0]} — {l_label}", font=FONT_WIN_RES, fill=l_color)
-    draw.text((cx + 86, bar_y + 48), f"Ochko: {lose_s}", font=FONT_TEXT, fill=MUTED_TEXT)
+    draw.text((cx + 86, bar_y + 48), f"Material: {lose_s}", font=FONT_TEXT, fill=MUTED_TEXT)
 
     return img
 
-# Davlatlarni random tanlash
-white_country, black_country = random.sample(COUNTRIES, 2)
 
-board = chess.Board()
-white_moves = []
-black_moves = []
-frames = [draw_frame(board, white_country, black_country, white_moves, black_moves)]
+# ============================================================
+# TOURNAMENT MODE: Winner stays on, loser is replaced!
+# ============================================================
+frames = []
+matches_count = 4  # Number of consecutive matches in one GIF
 
-# 30 ta yurishgacha o'ynaydi
-for _ in range(30):
-    if board.is_game_over():
-        break
-    turn_side = board.turn
-    move = random.choice(list(board.legal_moves))
-    move_text = format_move_short(board, move)
-    board.push(move)
+pool = COUNTRIES.copy()
+random.shuffle(pool)
 
-    if turn_side == chess.WHITE:
-        white_moves.append(move_text)
+white_country = pool.pop(0)
+black_country = pool.pop(0)
+
+for match_no in range(1, matches_count + 1):
+    board = chess.Board()
+    white_moves = []
+    black_moves = []
+
+    frames.append(draw_frame(board, white_country, black_country, white_moves, black_moves, match_no))
+
+    # 20 moves per match to keep GIF size lightweight
+    for _ in range(20):
+        if board.is_game_over():
+            break
+        turn_side = board.turn
+        move = random.choice(list(board.legal_moves))
+        move_text = format_move_short(board, move)
+        board.push(move)
+
+        if turn_side == chess.WHITE:
+            white_moves.append(move_text)
+        else:
+            black_moves.append(move_text)
+
+        frames.append(draw_frame(board, white_country, black_country, white_moves, black_moves, match_no, move, turn_side))
+
+    w_score, b_score = calculate_material(board)
+    if board.is_checkmate():
+        winner_side = not board.turn
+        reason = "Victory by Checkmate!"
+    elif w_score > b_score:
+        winner_side = chess.WHITE
+        reason = f"Material advantage ({w_score} : {b_score})"
+    elif b_score > w_score:
+        winner_side = chess.BLACK
+        reason = f"Material advantage ({b_score} : {w_score})"
     else:
-        black_moves.append(move_text)
+        winner_side = None
+        reason = f"Equal material ({w_score} : {b_score})"
 
-    frames.append(draw_frame(board, white_country, black_country, white_moves, black_moves, move, turn_side))
+    # Pick next challenger from the pool
+    if not pool:
+        pool = [c for c in COUNTRIES if c not in (white_country, black_country)]
+        random.shuffle(pool)
+    next_country = pool.pop(0)
 
-# G'olibni aniqlash
-w_score, b_score = calculate_material(board)
-if board.is_checkmate():
-    winner_side = not board.turn
-    reason = "MOT bilan g'alaba!"
-elif w_score > b_score:
-    winner_side = chess.WHITE
-    reason = f"Donalar ustunligi ({w_score} : {b_score})"
-elif b_score > w_score:
-    winner_side = chess.BLACK
-    reason = f"Donalar ustunligi ({b_score} : {w_score})"
-else:
-    winner_side = None
-    reason = f"Teng natija ({w_score} : {b_score})"
+    # Hold trophy & winner screen for 2 frames (3 seconds)
+    for _ in range(2):
+        frames.append(
+            draw_winner_screen(
+                white_country,
+                black_country,
+                winner_side,
+                reason,
+                w_score,
+                b_score,
+                next_opponent=next_country if match_no < matches_count else None,
+            )
+        )
 
-# Oxirida kubok va g'olib ekranini 3 kadr (4.5 soniya) qo'shish
-for _ in range(3):
-    frames.append(draw_winner_screen(white_country, black_country, winner_side, reason, w_score, b_score))
+    # Winner stays on, loser is replaced by next challenger
+    if winner_side == chess.WHITE:
+        black_country = next_country
+    elif winner_side == chess.BLACK:
+        white_country = next_country
+    else:
+        black_country = next_country
 
 frames[0].save(
     "chess.gif",
     save_all=True,
     append_images=frames[1:],
-    duration=1500,  # Har bir yurish 1.5 soniya
-    loop=0
+    duration=1500,  # 1.5s per move
+    loop=0          # Loop forever
 )
-print(f"Tayyor! {white_country[0]} vs {black_country[0]} — natija: {reason}")
+print(f"Done! Generated chess.gif with {matches_count} consecutive winner-stays matches.")
