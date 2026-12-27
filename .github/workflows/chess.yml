@@ -1,0 +1,33 @@
+name: Daily Chess GIF
+
+on:
+  schedule:
+    - cron: '0 0 * * *' # Har kuni bir marta yangilanadi
+  workflow_dispatch:    # Qo'lda ishga tushirish uchun
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Kutubxonalarni o'rnatish
+        run: pip install python-chess pillow
+
+      - name: GIF yaratish
+        run: python shaxmatGift1.py
+
+      - name: Yangi GIF ni saqlash
+        run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@github.com"
+          git add chess.gif
+          git commit -m "Yangi kunlik shaxmat partiyasi" || exit 0
+          git push
