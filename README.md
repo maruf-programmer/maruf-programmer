@@ -128,7 +128,7 @@
 </p>
 ---
 
-<h2 align="center">♟️ Kunlik avtomatik shaxmat partiyasi</h2>
+<h2 align="center">♟️ Chess</h2>
 <p align="center">
   <img src="chess.gif" alt="Kunlik Shaxmat GIF" width="850"/>
 </p>
